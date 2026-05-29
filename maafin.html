@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maafin Aku Ya :(</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    body{
+      height:100vh;
+      background: linear-gradient(135deg,#ffd6e7,#ffeef5,#fff0f6);
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .flower{
+      position:absolute;
+      font-size:25px;
+      animation: jatuh linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes jatuh{
+      0%{
+        transform:translateY(-100px) rotate(0deg);
+      }
+      100%{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .card{
+      width:340px;
+      background:white;
+      border-radius:30px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(255,105,180,0.3);
+      position:relative;
+      z-index:10;
+    }
+
+    .love{
+      font-size:60px;
+      animation: love 1s infinite alternate;
+    }
+
+    @keyframes love{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.15);
+      }
+    }
+
+    h1{
+      color:#ff4f8b;
+      margin-top:10px;
+      font-size:28px;
+    }
+
+    p{
+      color:#666;
+      margin-top:15px;
+      line-height:1.5;
+      font-size:16px;
+    }
+
+    .btn-box{
+      margin-top:30px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      position:relative;
+    }
+
+    button{
+      border:none;
+      padding:14px 24px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    #maafin{
+      background:#ff4f8b;
+      color:white;
+      box-shadow:0 5px 15px rgba(255,79,139,0.4);
+    }
+
+    #gamau{
+      background:#ffe1ec;
+      color:#ff4f8b;
+      position:relative;
+    }
+
+    .text-love{
+      margin-top:18px;
+      color:#ff6b9d;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- bunga jatuh -->
+  <script>
+    for(let i=0;i<25;i++){
+      const flower=document.createElement("div");
+      flower.className="flower";
+      flower.innerHTML=Math.random() > 0.5 ? "🌸" : "💖";
+
+      flower.style.left=Math.random()*100+"vw";
+      flower.style.animationDuration=(Math.random()*5+5)+"s";
+      flower.style.fontSize=(Math.random()*20+20)+"px";
+
+      document.body.appendChild(flower);
+    }
+  </script>
+
+  <div class="card">
+    <div class="love">💌</div>
+
+    <h1>maafin aku yaaa :(</h1>
+
+    <p>
+      aku tau aku nyebelin banget kemarin... <br>
+      tapi aku beneran nyesel 😔 <br><br>
+
+      jangan lama-lama marahnya yaa, <br>
+      nanti bunga-bunganya ikut sedih 🌸
+    </p>
+
+    <div class="btn-box">
+      <button id="maafin">iyaa aku maafin 💖</button>
+      <button id="gamau">gamau 😤</button>
+    </div>
+
+    <div class="text-love">
+      dibuat pake hati, bukan cuma coding 🫶
+    </div>
+  </div>
+
+  <script>
+    const btnMaafin = document.getElementById("maafin");
+    const btnGamau = document.getElementById("gamau");
+
+    let size = 1;
+
+    btnGamau.addEventListener("click", () => {
+
+      size += 0.25;
+
+      btnMaafin.style.transform = `scale(${size})`;
+
+      const randomX = Math.floor(Math.random() * 200) - 100;
+      const randomY = Math.floor(Math.random() * 100) - 50;
+
+      btnGamau.style.transform =
+      `translate(${randomX}px, ${randomY}px)`;
+
+      const kata = [
+        "ih jangan 😭",
+        "masa gamau sih 😔",
+        "aku sedihhh 🥺",
+        "coba pencet maafin aja 💖",
+        "plissss 🌸"
+      ];
+
+      btnGamau.innerHTML =
+      kata[Math.floor(Math.random()*kata.length)];
+    });
+
+    btnMaafin.addEventListener("click", () => {
+      document.body.innerHTML = `
+      <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+      font-family:Comic Sans MS;
+      text-align:center;
+      ">
+
+      <h1 style="font-size:60px;">💖🌸💖</h1>
+
+      <h2 style="
+      color:#ff4f8b;
+      font-size:35px;
+      margin-top:20px;
+      ">
+      YEAYYY DIMAFFINN 😭💞
+      </h2>
+
+      <p style="
+      margin-top:15px;
+      color:#666;
+      font-size:18px;
+      ">
+      makasih yaa udah maafin aku 🌸
+      </p>
+
+      </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
